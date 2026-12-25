@@ -350,7 +350,7 @@ export default function HomePage() {
     <div className="levels reveal">
       <div className="level-track">
         <div className="level" style={{ '--i': '0' } as React.CSSProperties}>
-          <p className="level-name">Aspirant</p>
+          <p className="level-name">Mubtadi’</p>
           <p className="level-th mono">0 pt</p>
           <p className="level-goal">Objectif 30 pts / jour</p>
         </div>
@@ -365,12 +365,12 @@ export default function HomePage() {
           <p className="level-goal">Objectif 60 pts / jour</p>
         </div>
         <div className="level" style={{ '--i': '3' } as React.CSSProperties}>
-          <p className="level-name">Mujāhid</p>
+          <p className="level-name">Ṣābir</p>
           <p className="level-th mono">70 000 pts</p>
           <p className="level-goal">Objectif 75 pts / jour</p>
         </div>
         <div className="level" style={{ '--i': '4' } as React.CSSProperties}>
-          <p className="level-name">Walī</p>
+          <p className="level-name">Muḥsin</p>
           <p className="level-th mono">150 000 pts</p>
           <p className="level-goal">Objectif 90 pts / jour</p>
         </div>

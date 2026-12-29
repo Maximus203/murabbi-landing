@@ -1,0 +1,65 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murabbi — Direction B « Cahier »</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2ED;--s:#FDFBF8;--t:#1C1A16;--t2:#6B6155;--a:#8B6F47;--rel:#8B6F47;--sp:#6B8C6B;--san:#5C7A8C;--men:#7A6B8C;--soc:#9B7A4A;--fin:#5C8C7A;--fam:#A88C5C}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:400 17px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:hidden}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:800;letter-spacing:-.035em;line-height:.95}
+h1{font-size:clamp(52px,11vw,138px)}h2{font-size:clamp(38px,7vw,84px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+nav b{font:800 22px 'Fraunces',serif;display:flex;gap:10px;align-items:center}
+nav a{background:var(--t);color:var(--bg);padding:10px 18px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}
+.hero{display:grid;gap:30px;padding:30px 0 20px}
+@media(min-width:900px){.hero{grid-template-columns:1.25fr .75fr;align-items:center}}
+.hero h1 span{display:inline-block;padding:0 .12em;border-radius:.18em;color:#fff;transform:rotate(-2deg)}
+.hero h1 .c1{background:var(--rel)}.hero h1 .c2{background:var(--sp);transform:rotate(1.5deg)}
+.lead{font-size:20px;color:var(--t2);max-width:520px;margin-top:26px}
+.tag{display:inline-block;background:var(--s);border:1.5px solid var(--t);border-radius:99px;padding:5px 14px;font-weight:600;font-size:14px;margin-bottom:22px}
+.phone{justify-self:center;width:min(290px,70vw);aspect-ratio:900/2004;border-radius:38px;border:8px solid var(--t);overflow:hidden;transform:rotate(4deg);box-shadow:14px 14px 0 var(--a)}
+.phone img{width:100%;height:100%;display:block;object-fit:cover}
+.strip{display:flex;gap:10px;overflow:hidden;white-space:nowrap;margin:44px -22px 0;padding:14px 0;border-block:2px solid var(--t);background:var(--s)}
+.strip div{display:flex;gap:10px;animation:m 40s linear infinite}
+@keyframes m{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.strip div{animation:none}}
+.strip i{font-style:normal;font-weight:600;padding:6px 16px;border-radius:99px;color:#fff;font-size:15px}
+.cards{display:grid;gap:16px;margin-top:50px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{border-radius:26px;padding:26px;color:#fff;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end}
+.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
+.card h3{font:800 28px/1.05 'Fraunces',serif;margin-bottom:8px}.card p{opacity:.92}
+section{padding-top:110px}
+.get{background:var(--t);color:var(--bg);border-radius:36px;padding:38px 24px;margin-top:110px}
+@media(min-width:700px){.get{padding:60px}}
+.get h2{color:var(--bg)}.get h2 em{color:#C9A866;font-style:normal}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px;max-width:560px}
+.tiles button{all:unset;cursor:pointer;background:#2c2a26;border:2px solid transparent;border-radius:22px;padding:26px 10px;text-align:center;font:800 22px 'Fraunces',serif;color:var(--bg)}
+.tiles button small{display:block;font:400 14px 'Schibsted Grotesk';opacity:.7;margin-top:4px}
+.tiles button[aria-pressed=true]{background:#C9A866;color:var(--t)}
+.tiles button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#go{display:block;max-width:560px;margin-top:14px;background:var(--bg);color:var(--t);font-weight:800;border-radius:99px;padding:18px;text-decoration:none;text-align:center;font-size:18px}
+#go[aria-disabled=true]{opacity:.5}
+#hint{margin-top:12px;opacity:.75;font-size:14px;min-height:20px}
+.inv{display:grid;gap:28px;align-items:center}
+@media(min-width:820px){.inv{grid-template-columns:1fr 1fr}}
+.bubble{background:var(--s);border:2px solid var(--t);border-radius:24px 24px 24px 4px;padding:22px;font-size:18px;box-shadow:8px 8px 0 var(--sp);max-width:420px}
+.bubble u{color:var(--a);font-weight:600}
+footer{margin-top:100px;padding:30px 0 50px;color:var(--t2);font-size:14px;display:flex;flex-wrap:wrap;gap:14px 26px;border-top:2px solid var(--t)}
+footer a{color:var(--t2)}
+</style></head><body>
+<div class="w"><nav><b><svg width="26" height="26" viewBox="0 0 100 100"><path d="M77.04 22.96A38 38 0 1 1 22.96 22.96" fill="none" stroke="#8B6F47" stroke-width="12" stroke-linecap="round"/></svg>Murabbi</b><a href="#telecharger">Télécharger</a></nav>
+<header class="hero"><div><span class="tag">Test fermé · Android et iPhone</span>
+<h1>Ta journée<br>a un <span class="c1">rythme.</span><br>Murabbi <span class="c2">le tient.</span></h1>
+<p class="lead">Les prières à l’heure de ta ville, les invocations qui se récitent toutes seules, des habitudes que tu coches. Un compagnon, pas un tableau de bord.</p></div>
+<div class="phone"><img src="assets/classic-accueil.webp" alt="Accueil de l’application"></div></header>
+<div class="strip" aria-hidden="true"><div><i style="background:var(--rel)">Adhkar</i><i style="background:var(--sp)">Sport</i><i style="background:var(--san)">Santé</i><i style="background:var(--men)">Mental</i><i style="background:var(--soc)">Social</i><i style="background:var(--fin)">Finance</i><i style="background:var(--fam)">Famille</i><i style="background:var(--rel)">Coran</i><i style="background:var(--sp)">Sport</i><i style="background:var(--san)">Santé</i><i style="background:var(--men)">Mental</i><i style="background:var(--soc)">Social</i><i style="background:var(--fin)">Finance</i><i style="background:var(--fam)">Famille</i><i style="background:var(--rel)">Adhkar</i><i style="background:var(--sp)">Sport</i><i style="background:var(--san)">Santé</i><i style="background:var(--men)">Mental</i><i style="background:var(--soc)">Social</i><i style="background:var(--fin)">Finance</i></div></div>
+<div class="cards">
+<div class="card" style="background:var(--rel)"><h3>Un repère, pas une heure</h3><p>« 20 min après le Fajr » : l’heure se recalcule chaque jour.</p></div>
+<div class="card" style="background:var(--san)"><h3>Une voix</h3><p>Au rappel, le téléphone récite l’invocation. Tu n’ouvres rien.</p></div>
+<div class="card" style="background:var(--men)"><h3>Rien ne compte contre toi</h3><p>Pause pendant tes règles. Sans réseau, ça continue.</p></div></div>
+<section class="inv"><div><h2>Fais-en<br>profiter<br>les tiens.</h2></div><div><div class="bubble">Salam ! J’utilise Murabbi pour mes prières et mes habitudes. Essaie-le : <u>murabbi.artist-dev.com</u></div><p style="margin-top:20px;color:var(--t2);max-width:420px">Une invitation WhatsApp, une page, et chacun choisit iPhone ou Android.</p></div></section>
+<div class="get" id="telecharger"><h2>Sur quel<br>téléphone ? <em>→</em></h2>
+<div class="tiles"><button data-os="ios" aria-pressed="false">iPhone<small>App Store · TestFlight</small></button><button data-os="android" aria-pressed="false">Android<small>Google Play</small></button></div>
+<a id="go" role="button" aria-disabled="true">Choisis ton téléphone</a><p id="hint" aria-live="polite"></p></div>
+<footer><span>© Murabbi</span><a href="#">Confidentialité</a><a href="#">CGU</a><a href="#">Suppression de compte</a></footer></div>
+<script src="shared.js"></script></body></html>

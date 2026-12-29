@@ -1,0 +1,84 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murabbi — Direction A « Cadran »</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1A1814;--s:#252220;--s2:#302D2A;--t:#F0EDE8;--t2:#A8998A;--a:#A68655;--gold:#C9A866;--line:rgba(240,237,232,.12)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:400 17px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:hidden}
+.w{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,.serif{font-family:'Fraunces',Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02}
+h1{font-size:clamp(46px,9vw,112px)}h1 em{color:var(--gold);font-style:italic}
+h2{font-size:clamp(34px,5.5vw,64px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav b{font:600 20px 'Fraunces',serif;display:flex;gap:10px;align-items:center}
+nav a.pill{border:1px solid var(--line);padding:9px 16px;border-radius:99px;color:var(--t);text-decoration:none;font-size:15px}
+.hero{position:relative;padding:30px 0 0;text-align:center}
+.dial{width:min(980px,150vw);margin:0 auto;display:block;position:relative;left:50%;transform:translateX(-50%)}
+.hero h1{margin-top:-8vw;position:relative}
+.hero p.lead{max-width:520px;margin:22px auto 0;color:var(--t2);font-size:19px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.choose{margin:34px auto 0;max-width:520px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles button{all:unset;cursor:pointer;background:var(--s);border:1.5px solid var(--line);border-radius:22px;padding:22px 12px;text-align:center;font-weight:600;transition:.2s}
+.tiles button svg{display:block;margin:0 auto 10px}
+.tiles button[aria-pressed=true]{border-color:var(--gold);background:var(--s2);box-shadow:0 0 0 4px rgba(201,168,102,.15)}
+.tiles button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#go{display:block;margin-top:14px;background:var(--gold);color:#1A1814;font-weight:800;border-radius:99px;padding:17px;text-decoration:none;text-align:center;font-size:18px}
+#go[aria-disabled=true]{opacity:.45}
+#hint{font-size:14px;color:var(--t2);margin-top:10px;min-height:20px}
+.phones{display:flex;justify-content:center;gap:22px;margin-top:70px}
+.ph{width:min(240px,42vw);aspect-ratio:900/2004;border-radius:30px;border:6px solid #000;overflow:hidden;box-shadow:0 40px 80px -30px #000,0 0 0 1px var(--line)}
+.ph img{width:100%;height:100%;display:block;object-fit:cover}
+.ph:nth-child(2){transform:translateY(-34px)}
+section{padding:110px 0 0}
+.rows{margin-top:44px;display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr;gap:6px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row time{font:italic 400 30px 'Fraunces',serif;color:var(--gold)}
+.row h3{font:600 22px 'Schibsted Grotesk';margin-bottom:4px}.row p{color:var(--t2);max-width:560px}
+@media(min-width:800px){.row{grid-template-columns:140px 280px 1fr}.row h3{margin:0}}
+.invite{display:grid;gap:34px;margin-top:40px}
+@media(min-width:820px){.invite{grid-template-columns:1fr 1fr;align-items:center}}
+.wa{background:#0f2a22;border-radius:22px;padding:18px;max-width:380px;color:#e9fff3}
+.wa .m{background:#144d3a;border-radius:6px 16px 16px 16px;padding:14px 16px;font-size:16px;line-height:1.45}
+.wa .m u{color:#7fe0b0}
+.wa small{display:block;margin-top:10px;opacity:.7}
+footer{margin-top:120px;border-top:1px solid var(--line);padding:34px 0 50px;color:var(--t2);font-size:14px;display:flex;flex-wrap:wrap;gap:16px 28px}
+footer a{color:var(--t2)}
+</style></head><body>
+<div class="w"><nav><b><svg width="26" height="26" viewBox="0 0 100 100"><path d="M77.04 22.96A38 38 0 1 1 22.96 22.96" fill="none" stroke="#C9A866" stroke-width="10" stroke-linecap="round"/></svg>Murabbi</b><a class="pill" href="#telecharger">Télécharger</a></nav>
+<header class="hero">
+<svg class="dial" viewBox="0 0 1000 520" aria-hidden="true">
+ <defs><radialGradient id="g" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#C9A866" stop-opacity=".35"/><stop offset="1" stop-color="#C9A866" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="500" cy="520" rx="520" ry="420" fill="url(#g)"/>
+ <path d="M80 520A420 420 0 0 1 920 520" fill="none" stroke="#A68655" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 9"/>
+ <path d="M80 520A420 420 0 0 1 580 112" fill="none" stroke="#C9A866" stroke-width="5" stroke-linecap="round"/>
+ <g font-family="Schibsted Grotesk" font-size="15" fill="#A8998A" text-anchor="middle">
+  <circle cx="108" cy="400" r="9" fill="#C9A866"/><text x="108" y="438">Fajr</text>
+  <circle cx="232" cy="206" r="9" fill="#C9A866"/><text x="232" y="244">Dhuhr</text>
+  <circle cx="500" cy="100" r="9" fill="#C9A866"/><text x="500" y="82">Asr</text>
+  <circle cx="768" cy="206" r="9" fill="#1A1814" stroke="#A8998A" stroke-width="2"/><text x="768" y="244">Maghrib</text>
+  <circle cx="892" cy="400" r="9" fill="#1A1814" stroke="#A8998A" stroke-width="2"/><text x="892" y="438">Isha</text></g>
+ <circle cx="580" cy="112" r="20" fill="#C9A866"/><circle cx="580" cy="112" r="34" fill="none" stroke="#C9A866" stroke-opacity=".4"/>
+</svg>
+<h1>À l’heure,<br><em>là où tu es.</em></h1>
+<p class="lead">Murabbi connaît la plage de chaque prière, là où tu es, et te relance avant qu’elle ne se referme.</p>
+<div class="choose" id="telecharger"><span class="chip">Test fermé · Android et iPhone</span>
+ <div class="tiles">
+  <button data-os="ios" aria-pressed="false"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.800-.8-3-.8c-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7 2-1.100 2.800-2.200c.9-1.300 1.200-2.500 1.200-2.600 0 0-2.300-.9-2.400-3.700zM14.200 5.800c.600-.8 1.100-1.900.9-3-1 0-2.100.6-2.800 1.400-.6.700-1.100 1.800-1 2.900 1.100.1 2.200-.5 2.900-1.300z"/></svg>iPhone</button>
+  <button data-os="android" aria-pressed="false"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18c0 .6.4 1 1 1h1v3a1.500 1.500 0 0 0 3 0v-3h2v3a1.500 1.500 0 0 0 3 0v-3h1c.6 0 1-.4 1-1V8H6v10zM3.500 8A1.500 1.500 0 0 0 2 9.500v6a1.500 1.500 0 0 0 3 0v-6A1.500 1.500 0 0 0 3.500 8zm17 0A1.500 1.500 0 0 0 19 9.500v6a1.500 1.500 0 0 0 3 0v-6A1.500 1.500 0 0 0 20.500 8zM15.500 2.700l1.300-1.300-.6-.6-1.500 1.500A5.500 5.500 0 0 0 12 1.700c-.7 0-1.400.2-2.100.6L8.400.8l-.6.6 1.300 1.300C7.800 3.700 7 5.200 7 7h10c0-1.800-.8-3.300-1.500-4.300zM10 5.500a.7.700 0 1 1 0-1.400.7.700 0 0 1 0 1.400zm4 0a.7.700 0 1 1 0-1.400.7.700 0 0 1 0 1.400z"/></svg>Android</button></div>
+ <a id="go" role="button" aria-disabled="true">Choisis ton téléphone</a><p id="hint" aria-live="polite"></p></div>
+<div class="phones"><div class="ph"><img src="assets/classic-habitudes.webp" alt="Habitudes du jour"></div><div class="ph"><img src="assets/classic-accueil.webp" alt="Accueil : prochaine prière"></div><div class="ph"><img src="assets/classic-calendrier.webp" alt="Calendrier"></div></div>
+</header>
+<section><h2>Ta journée,<br><em style="color:var(--gold)">dans l’ordre.</em></h2>
+<div class="rows">
+<div class="row"><time>Fajr</time><h3>Un repère, pas une heure</h3><p>« 20 minutes après le Fajr » : tu règles une fois, l’heure se recalcule chaque jour, partout.</p></div>
+<div class="row"><time>Dhuhr</time><h3>Une voix</h3><p>Au rappel, ton téléphone récite l’invocation. Tu écoutes, tu n’ouvres rien.</p></div>
+<div class="row"><time>Asr</time><h3>Un trait par jour</h3><p>Adhkar, Coran, habitudes. Murabbi tient le compte, tu coches.</p></div>
+<div class="row"><time>Maghrib</time><h3>Rien ne compte contre toi</h3><p>Prières en pause pendant tes règles. Pas de réseau ? Murabbi continue.</p></div>
+<div class="row"><time>Isha</time><h3>Un cercle, si tu le veux</h3><p>Chaque ligne est une permission que tu donnes, et que tu reprends quand tu veux.</p></div>
+</div></section>
+<section><div class="invite"><div><h2>Parles-en<br>autour de toi.</h2><p style="color:var(--t2);margin-top:18px;max-width:440px">Dans la voiture, à l’assemblée : une invitation part sur WhatsApp, et ton proche choisit iPhone ou Android sur cette page.</p></div>
+<div class="wa"><div class="m">Salam ! J’utilise Murabbi pour tenir mes prières et mes habitudes, et ça change ma journée. Tu peux l’essayer ici :<br><u>murabbi.artist-dev.com</u></div><small>Aperçu de l’invitation</small></div></div></section>
+<footer><span>© Murabbi</span><a href="#">Confidentialité</a><a href="#">CGU</a><a href="#">Suppression de compte</a></footer></div>
+<script src="shared.js"></script></body></html>

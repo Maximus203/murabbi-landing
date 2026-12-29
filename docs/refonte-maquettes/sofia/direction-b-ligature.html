@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murabbi, direction B « Ligature »</title>
+<link rel="icon" href="../assets/murabbi-symbole.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Noto+Naskh+Arabic:wght@700&family=Noto+Sans:wght@400;800&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F2ED;--paper:#FDFBF8;--ink:#1C1A16;--ink-2:#5F564A;
+  --accent:#8B6F47;--accent-ink:#7A6240;--rule:#1C1A16;--on-accent:#fff;
+  --pad:clamp(1.25rem,5vw,3rem);--sec:clamp(4.5rem,11vw,9rem);
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1A1814;--paper:#252220;--ink:#F0EDE8;--ink-2:#B9AC9C;
+  --accent:#A68655;--accent-ink:#C4A575;--rule:#8C7F6C;--on-accent:#1A1814;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 'Schibsted Grotesk','Noto Sans',system-ui,sans-serif;overflow-wrap:break-word}
+img{display:block;max-width:100%}
+a{color:inherit;cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
+.w{max-width:72rem;margin:0 auto;padding:0 var(--pad)}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:800;letter-spacing:-.035em;line-height:1}
+h1{font-size:clamp(2.75rem,12.5vw,6.5rem)}
+h2{font-size:clamp(2.25rem,10vw,5rem)}
+.say{max-width:34rem;margin-top:1.25rem;font-size:1.125rem;color:var(--ink-2)}
+section,section.w{padding-top:var(--sec)}
+.cols{display:grid;gap:2.5rem;margin-top:2.5rem}
+.cols>*{min-width:0}
+@media(min-width:56rem){.cols{grid-template-columns:1fr 1fr;align-items:start}}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.25rem}
+.brand{display:flex;align-items:center;gap:.6rem;font:800 1.35rem 'Fraunces',serif;text-decoration:none;min-height:3rem}
+.brand img{width:1.75rem;height:1.75rem}
+.state{font-size:.875rem;font-weight:600;border:1.5px solid var(--rule);border-radius:2rem;padding:.35rem .9rem}
+
+/* La grande ligature */
+.lig{white-space:nowrap;font:700 min(40vw,19rem)/1.35 'Noto Naskh Arabic',serif;color:var(--accent);text-align:center;margin-top:.5rem}
+.gloss{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;border-block:2px solid var(--rule);padding:.6rem 0;font-weight:600;font-size:.9375rem}
+.hero h1{margin-top:2rem}
+@media(min-width:56rem){
+  .hero{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem;align-items:center}
+  .hero .art{grid-column:2;grid-row:1}
+  .hero .text{grid-column:1;grid-row:1}
+  .hero .lig{font-size:min(17vw,15rem)}
+  .hero h1{font-size:clamp(3rem,6vw,5.25rem)}
+}
+
+.chooser{max-width:30rem;margin-top:1.75rem}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));border:2px solid var(--rule);border-radius:1rem;overflow:hidden}
+.seg button{background:var(--paper);border:0;min-height:3.5rem;font:800 1.25rem 'Fraunces',serif}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline-offset:-5px;outline-color:var(--accent)}
+.cta{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:1.125rem;border-radius:1rem;padding:1.1rem 1rem;margin-top:.625rem;background:var(--accent);color:var(--on-accent)}
+.note{font-size:.875rem;margin-top:.625rem;color:var(--ink-2)}
+
+/* La journée à cocher */
+.day{display:grid;grid-template-columns:repeat(auto-fit,minmax(3.75rem,1fr));border:2px solid var(--rule);border-radius:1rem;overflow:hidden;list-style:none}
+.day li{padding:.9rem .25rem;text-align:center;font-weight:600;font-size:.9375rem;background:var(--paper);box-shadow:0 0 0 1px var(--rule)}
+.paused .day li{background:repeating-linear-gradient(135deg,var(--paper) 0 7px,var(--bg) 7px 14px)}
+.paused .day li::after{content:"pause";display:block;font-size:.75rem;font-weight:400}
+.pause{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1rem;padding:1rem 0;border-bottom:2px solid var(--rule)}
+.pause span{min-width:0}
+.pause b{display:block}
+.pause small{display:block;color:var(--ink-2);font-size:.9375rem}
+[role=switch]{flex:none;width:3.75rem;height:3rem;border:0;background:none;position:relative}
+[role=switch]::before{content:"";position:absolute;inset:.5rem 0;border-radius:2rem;border:2px solid var(--ink-2)}
+[role=switch]::after{content:"";position:absolute;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--ink-2);top:.875rem;left:.375rem;transition:transform .2s}
+[role=switch][aria-checked=true]::before{background:var(--accent);border-color:var(--accent)}
+[role=switch][aria-checked=true]::after{background:var(--on-accent);transform:translateX(1.75rem)}
+.todo{list-style:none;display:grid;gap:.5rem}
+.todo label{display:flex;gap:1rem;align-items:center;padding:1rem 1.1rem;border-radius:1rem;background:var(--c);color:var(--on);cursor:pointer}
+.todo input{appearance:none;flex:none;width:1.75rem;height:1.75rem;border-radius:50%;border:2.5px solid currentColor;cursor:pointer;display:grid;place-content:center}
+.todo input:checked{background:currentColor}
+.todo input:checked::after{content:"";width:.4rem;height:.8rem;border:solid var(--c);border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.todo b{display:block;font:500 1.25rem/1.25 'Fraunces',serif}
+.todo small{display:block;font-size:.875rem}
+.count{font:800 clamp(3rem,16vw,6rem)/1 'Fraunces',serif;color:var(--accent);margin-top:1.5rem}
+.count small{display:block;font:400 1rem 'Schibsted Grotesk',sans-serif;color:var(--ink-2);margin-top:.5rem}
+
+/* Voix */
+.voice{margin-top:var(--sec);background:var(--ink);color:var(--bg);padding:var(--sec) 0}
+.voice .say{color:var(--bg)}
+.rings{width:min(100%,22rem);margin:0 auto;display:block}
+
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.75rem,3vw,2rem);align-items:start}
+.shot{border:.4rem solid var(--ink);border-radius:1.5rem;overflow:hidden;background:#1A1814;min-width:0}
+.shot img{width:100%;height:auto}
+.shots .shot:nth-child(2){margin-top:3rem}
+.big{list-style:none;border-top:2px solid var(--rule)}
+.big li{font:500 clamp(1.5rem,6.5vw,2.5rem)/1.2 'Fraunces',serif;padding:1rem 0;border-bottom:2px solid var(--rule)}
+
+/* Photo et cercle */
+.photo{position:relative;margin-top:var(--sec)}
+.photo img{width:100%;height:clamp(24rem,80vw,38rem);object-fit:cover;object-position:50% 66%}
+.quote{background:var(--paper);border:2px solid var(--rule);border-radius:1rem;padding:1.75rem 1.4rem;margin:-4rem var(--pad) 0;position:relative;max-width:36rem}
+.quote h2{font-size:clamp(2rem,8vw,3.25rem)}
+.perm{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;border-bottom:2px solid var(--rule)}
+.perm span{min-width:0}
+
+/* Paliers : un escalier */
+.stairs{list-style:none;margin-top:2.5rem;display:grid;gap:.375rem}
+.stairs li{background:var(--c);color:var(--on,#fff);border-radius:1rem;padding:1.1rem 1.25rem;width:calc(70% + var(--i)*6%);min-width:min(100%,14rem)}
+.stairs b{display:block;font:800 clamp(1.5rem,7vw,2.25rem)/1.15 'Noto Sans',sans-serif}
+.stairs small{display:block;font-size:.9375rem;line-height:1.4}
+@media(min-width:56rem){
+  .stairs{grid-template-columns:repeat(6,1fr);align-items:end;min-height:26rem}
+  .stairs li{width:auto;min-width:0;height:calc(11rem + var(--i)*3rem);display:flex;flex-direction:column;justify-content:flex-end}
+  .stairs b{font-size:1.5rem}
+}
+
+.invite{margin-top:var(--sec);background:var(--accent);color:var(--on-accent);padding:var(--sec) 0}
+.invite .say{color:var(--on-accent)}
+.bubble{background:var(--paper);color:var(--ink);border-radius:1.5rem 1.5rem .4rem 1.5rem;padding:1.25rem 1.4rem;font-size:1.125rem}
+.wa{display:block;text-align:center;text-decoration:none;font-weight:800;background:#1C1A16;color:#fff;border-radius:1rem;padding:1.1rem 1rem;margin-top:.875rem}
+.end{padding-bottom:4rem}
+footer{border-top:2px solid var(--rule);padding:1.5rem 0 7rem;font-size:.875rem;color:var(--ink-2)}
+footer .w{display:flex;flex-wrap:wrap;gap:0 1.5rem;align-items:center}
+footer a{min-height:3rem;display:inline-flex;align-items:center}
+.dock{position:fixed;inset:auto .75rem .75rem .75rem;max-width:24rem;margin:0 auto;z-index:5}
+.dock .cta{margin:0;box-shadow:0 .5rem 2rem rgba(0,0,0,.35)}
+.dock[hidden]{display:none}
+@media(max-height:30rem){.dock{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="w">
+  <a class="brand" href="#"><img src="../assets/murabbi-symbole.svg" alt="">Murabbi</a>
+  <span class="state">Test fermé</span>
+</header>
+
+<main>
+<div class="hero w">
+  <div class="art">
+    <p class="lig" lang="ar" dir="rtl" aria-label="Ṣalāt, la prière">صلاة</p>
+    <p class="gloss"><span>Ṣalāt, la prière</span><span>Fajr · Dhuhr · Asr · Maghrib · Isha</span></p>
+  </div>
+  <div class="text">
+    <h1>La prière d’abord. Le reste autour.</h1>
+    <p class="say">Murabbi donne à tes invocations et à tes habitudes leur place entre les cinq prières, à l’heure de là où tu es.</p>
+    <div class="chooser">
+      <div class="seg" role="group" aria-label="Ton téléphone">
+        <button type="button" data-os="ios" aria-pressed="false">iPhone</button>
+        <button type="button" data-os="android" aria-pressed="false">Android</button>
+      </div>
+      <a class="cta" data-go href="https://murabbi.artist-dev.com/testeurs">Devenir testeur</a>
+      <p class="note">Les liens des stores ne sont pas encore publiés.</p>
+    </div>
+  </div>
+</div>
+
+<section class="w" id="journee">
+  <h2>Une journée, à cocher.</h2>
+  <p class="say">Essaie. « 20 minutes après Fajr » : tu donnes un repère, l’heure se recalcule chaque jour, sur ton téléphone, même sans réseau.</p>
+  <div class="cols">
+    <div id="prayers">
+      <ul class="day" aria-label="Les cinq prières"><li>Fajr</li><li>Dhuhr</li><li>Asr</li><li>Maghrib</li><li>Isha</li></ul>
+      <div class="pause">
+        <span><b id="pz">Pendant mes règles</b><small id="pz-state" aria-live="polite">Active la pause pour voir.</small></span>
+        <button type="button" role="switch" aria-checked="false" aria-labelledby="pz" id="pz-sw"></button>
+      </div>
+      <p class="count"><span id="done" aria-live="polite">1 / 6</span><small>Exemple de journée. Tes habitudes, tes horaires.</small></p>
+    </div>
+    <ul class="todo">
+      <li><label style="--c:#8B6F47;--on:#fff"><input type="checkbox" checked><span><b>Adhkar du matin</b><small>Religion · 5 min après Fajr</small></span></label></li>
+      <li><label style="--c:#6B8C6B;--on:#10120F"><input type="checkbox"><span><b>Squats</b><small>Sport · 20 min après Fajr</small></span></label></li>
+      <li><label style="--c:#8B6F47;--on:#fff"><input type="checkbox"><span><b>Lecture du Coran</b><small>Religion · après Maghrib</small></span></label></li>
+      <li><label style="--c:#A88C5C;--on:#1A1814"><input type="checkbox"><span><b>Appeler mes parents</b><small>Famille · avant Maghrib</small></span></label></li>
+      <li><label style="--c:#7A6B8C;--on:#fff"><input type="checkbox"><span><b>Sans écran avant de dormir</b><small>Mental · après Isha</small></span></label></li>
+      <li><label style="--c:#5C7A8C;--on:#fff"><input type="checkbox"><span><b>Sommeil avant 23 h</b><small>Santé · tous les jours</small></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="voice">
+  <div class="w">
+    <div class="cols" style="margin-top:0;align-items:center">
+      <div>
+        <h2>Pose le téléphone. Écoute.</h2>
+        <p class="say">Au rappel, une voix dit l’invocation. Tu n’as pas à ouvrir l’application pour l’entendre.</p>
+      </div>
+      <svg class="rings" viewBox="0 0 320 320" aria-hidden="true" fill="none" stroke="#A68655">
+        <circle cx="160" cy="160" r="46" fill="#A68655"/>
+        <circle cx="160" cy="160" r="76" stroke-width="6"/>
+        <circle cx="160" cy="160" r="108" stroke-width="3"/>
+        <circle cx="160" cy="160" r="140" stroke-width="1.5"/>
+        <path d="M157 140l-13 11h-10v18h10l13 11zM168 150a14 14 0 0 1 0 20M175 143a24 24 0 0 1 0 34" stroke="#1A1814" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="w">
+  <h2>Le Coran, chaque jour à sa place.</h2>
+  <div class="cols">
+    <div>
+      <ul class="big">
+        <li>Lecture du Coran</li>
+        <li>Surah Al-Mulk</li>
+        <li>Sourate Al-Kahf, le vendredi</li>
+      </ul>
+      <p class="say">Ajoute-les depuis le catalogue, puis attache-les à un moment. Le calendrier garde la trace, avec la date hijri et les jours blancs.</p>
+    </div>
+    <div class="shots">
+      <div class="shot"><img src="assets/catalogue.webp" width="900" height="1667" loading="lazy" alt="Catalogue d’habitudes, dont Surah Al-Mulk et Sourate Al-Kahf le vendredi."></div>
+      <div class="shot"><img src="assets/calendrier.webp" width="900" height="1357" loading="lazy" alt="Calendrier du mois avec la date hijri et les jours blancs."></div>
+    </div>
+  </div>
+</section>
+
+<div class="photo">
+  <img src="../../../public/img/silhouette-desert.webp" loading="lazy" alt="Une personne seule sur une crête de dune, sous un ciel de crépuscule.">
+</div>
+<div class="w" style="padding:0">
+  <div class="quote"><h2>Avance avec les tiens, à tes conditions.</h2></div>
+</div>
+<section class="w" style="padding-top:2.5rem">
+  <p class="say" style="margin-top:0">Ton cercle peut te relancer, seulement là où tu lui as ouvert la porte. Tu la refermes quand tu veux.</p>
+  <div style="max-width:36rem;margin-top:1.5rem">
+    <div class="perm"><span id="p1">Me rappeler une prière quand son heure est passée</span><button type="button" role="switch" aria-checked="true" aria-labelledby="p1"></button></div>
+    <div class="perm"><span id="p2">Me rappeler une habitude prévue aujourd’hui</span><button type="button" role="switch" aria-checked="false" aria-labelledby="p2"></button></div>
+    <div class="perm"><span id="p3">M’envoyer un mot d’encouragement</span><button type="button" role="switch" aria-checked="true" aria-labelledby="p3"></button></div>
+  </div>
+</section>
+
+<section class="w">
+  <h2>Six paliers.</h2>
+  <p class="say">On les monte lentement. Le dernier porte le nom de l’application.</p>
+  <ol class="stairs">
+    <li style="--i:0;--c:#A19D93;--on:#1A1814"><b>Mubtadi’</b><small>Tu poses les premières pierres.</small></li>
+    <li style="--i:1;--c:#8B6F47"><b>Murīd</b><small>Tu t’engages avec constance.</small></li>
+    <li style="--i:2;--c:#3A6B8C"><b>Sālik</b><small>Tu avances avec régularité.</small></li>
+    <li style="--i:3;--c:#2D7A4F"><b>Ṣābir</b><small>Tu tiens, même quand l’élan faiblit.</small></li>
+    <li style="--i:4;--c:#1F1F1F"><b>Muḥsin</b><small>Tu fais les choses avec soin.</small></li>
+    <li style="--i:5;--c:#65625A"><b>Murabbī</b><small>Tu guides autant que tu progresses.</small></li>
+  </ol>
+</section>
+
+<div class="invite">
+  <div class="w">
+    <div class="cols" style="margin-top:0">
+      <div>
+        <h2>Fais-le passer.</h2>
+        <p class="say">Le message est prêt. Tu choisis à qui l’envoyer, et tu peux le modifier avant.</p>
+      </div>
+      <div>
+        <p class="bubble" data-invite></p>
+        <a class="wa" data-wa href="https://wa.me/">Inviter par WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="w end">
+  <h2>Sur quel téléphone ?</h2>
+  <div class="chooser">
+    <div class="seg" role="group" aria-label="Ton téléphone">
+      <button type="button" data-os="ios" aria-pressed="false">iPhone</button>
+      <button type="button" data-os="android" aria-pressed="false">Android</button>
+    </div>
+    <a class="cta" data-go href="https://murabbi.artist-dev.com/testeurs">Devenir testeur</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="w">
+  <span>© Murabbi</span>
+  <a href="https://murabbi.artist-dev.com/confidentialite.html">Confidentialité</a>
+  <a href="https://murabbi.artist-dev.com/cgu.html">CGU</a>
+  <a href="https://murabbi.artist-dev.com/suppression-compte.html">Suppression de compte</a>
+  <span>Photo : David Billings, Unsplash</span>
+</div></footer>
+
+<div class="dock" hidden><a class="cta" data-go data-short="1" href="https://murabbi.artist-dev.com/testeurs">Devenir testeur</a></div>
+
+<script src="sofia.js"></script>
+<script>
+const boxes = [...document.querySelectorAll('.todo input')];
+boxes.forEach(b => b.addEventListener('change', () => {
+  document.getElementById('done').textContent = boxes.filter(x => x.checked).length + ' / ' + boxes.length;
+}));
+const sw = document.getElementById('pz-sw');
+sw.addEventListener('click', () => setTimeout(() => {
+  const on = sw.getAttribute('aria-checked') === 'true';
+  document.getElementById('prayers').classList.toggle('paused', on);
+  document.getElementById('pz-state').textContent = on
+    ? 'Prières en pause. Rien ne compte contre toi.' : 'Active la pause pour voir.';
+}));
+</script>
+</body>
+</html>

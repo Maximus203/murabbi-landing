@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murabbi, de bonnes habitudes, une prière après l’autre</title>
+<link rel="icon" href="../../assets/murabbi-symbole.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Noto+Sans:wght@800&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+// Animations activées seulement avec JavaScript et sans « réduire les animations ».
+// Sans cela, tout s'affiche directement dans son état final.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+document.documentElement.classList.add('js');
+</script>
+<link rel="stylesheet" href="finale.css">
+</head>
+<body>
+
+<header class="top w">
+  <a class="brand" href="#"><img src="../../assets/murabbi-symbole.svg" alt="">Murabbi</a>
+  <span class="state">Test fermé</span>
+</header>
+
+<main>
+<section class="hero w">
+  <div class="intro">
+    <h1>De bonnes habitudes, <em>une prière après l’autre.</em></h1>
+    <p class="lead">Prière, Coran, santé, sport : donne à chaque habitude son moment, et regarde-la grandir.</p>
+    <div class="chooser">
+      <div class="seg" role="group" aria-label="Ton téléphone">
+        <button type="button" data-os="ios" aria-pressed="false">iPhone</button>
+        <button type="button" data-os="android" aria-pressed="false">Android</button>
+      </div>
+      <a class="cta" data-go href="https://murabbi.artist-dev.com/testeurs">Devenir testeur</a>
+      <p class="note">Murabbi n’est pas encore sur les stores.</p>
+    </div>
+  </div>
+
+  <figure class="stage" id="stage">
+    <figcaption class="sr">Exemple animé : au fil d’une journée, dix habitudes se cochent (prière, adhkar, hygiène, sport, santé, famille, finance, social, Coran, mental). À chaque fois, une feuille pousse. Puis la série atteint sept jours.</figcaption>
+    <div class="stage-head">
+      <p class="eyebrow">Exemple d’une journée</p>
+      <button type="button" class="player" id="player" hidden>Mettre en pause</button>
+    </div>
+    <div aria-hidden="true">
+      <ol class="times">
+        <li style="--d:.3s;--l:2.2s">Fajr</li><li style="--d:2.5s;--l:1.2s">Dhuhr</li><li style="--d:3.7s;--l:1.2s">Asr</li><li style="--d:4.9s;--l:.6s">Maghrib</li><li class="last" style="--d:5.5s">Isha</li>
+      </ol>
+      <div class="now">
+        <p class="seed" style="--c:#D2B483"><i></i><span><b>Une petite graine</b><small>Ta journée commence</small></span></p>
+        <p style="--c:#8B6F47;--d:1.07s"><i></i><span><b>Prière de Fajr</b><small>Prière</small></span></p>
+        <p style="--c:#8B6F47;--d:1.62s"><i></i><span><b>Adhkar du matin</b><small>Adhkar</small></span></p>
+        <p style="--c:#A67030;--d:2.17s"><i></i><span><b>Miswak ou brossage</b><small>Hygiène</small></span></p>
+        <p style="--c:#6B8C6B;--d:2.72s"><i></i><span><b>Squats</b><small>Sport</small></span></p>
+        <p style="--c:#5C7A8C;--d:3.27s"><i></i><span><b>Boire assez d’eau</b><small>Santé</small></span></p>
+        <p style="--c:#A88C5C;--d:3.82s"><i></i><span><b>Appeler mes parents</b><small>Famille</small></span></p>
+        <p style="--c:#5C8C7A;--d:4.37s"><i></i><span><b>Noter mes dépenses</b><small>Finance</small></span></p>
+        <p style="--c:#9B7A4A;--d:4.92s"><i></i><span><b>Aider une personne</b><small>Social</small></span></p>
+        <p style="--c:#8B6F47;--d:5.47s"><i></i><span><b>Lire ma portion</b><small>Coran</small></span></p>
+        <p style="--c:#7A6B8C;--d:6.02s"><i></i><span><b>Sans écran avant de dormir</b><small>Mental</small></span></p>
+        <p class="done" style="--c:#D2B483"><i></i><span><b>Une journée bien remplie</b><small>10 habitudes cochées</small></span></p>
+      </div>
+
+      <svg class="plant" viewBox="0 0 360 244">
+        <ellipse cx="180" cy="234" rx="92" ry="8" fill="#3A2F21"/>
+        <g transform="translate(180,232)">
+          <path class="stem" d="M0 0C-10 -52 10 -112 0 -202" fill="none" stroke="#A68655" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <ellipse cx="180" cy="232" rx="9" ry="6" fill="#D2B483"/>
+        <g transform="translate(177.2,206) scale(-1,1) rotate(-6)"><g class="leaf" style="--d:1.07s"><path fill="#8B6F47" d="M0 0C14 -20 46 -24 66 -10C48 9 18 11 0 0Z"/><path class="rib" d="M4 -1Q28 -8 52 -9"/></g></g>
+        <g transform="translate(177.3,187.5) rotate(-6)"><g class="leaf" style="--d:1.62s"><path fill="#8B6F47" d="M0 0C14 -20 46 -24 66 -10C48 9 18 11 0 0Z"/><path class="rib" d="M4 -1Q28 -8 52 -9"/></g></g>
+        <g transform="translate(178.2,169) scale(-1,1) rotate(-8)"><g class="leaf" style="--d:2.17s"><path fill="#A67030" d="M0 0C14 -20 46 -24 64 -10C46 9 18 11 0 0Z"/><path class="rib" d="M4 -1Q28 -8 50 -9"/></g></g>
+        <g transform="translate(179.6,150.5) rotate(-8)"><g class="leaf" style="--d:2.72s"><path fill="#6B8C6B" d="M0 0C14 -20 46 -24 64 -10C46 9 18 11 0 0Z"/><path class="rib" d="M4 -1Q28 -8 50 -9"/></g></g>
+        <g transform="translate(181,132) scale(-1,1) rotate(-10)"><g class="leaf" style="--d:3.27s"><path fill="#5C7A8C" d="M0 0C14 -19 42 -22 60 -10C43 9 16 10 0 0Z"/><path class="rib" d="M4 -1Q26 -8 46 -9"/></g></g>
+        <g transform="translate(182.1,113.5) rotate(-10)"><g class="leaf" style="--d:3.82s"><path fill="#A88C5C" d="M0 0C14 -19 42 -22 60 -10C43 9 16 10 0 0Z"/><path class="rib" d="M4 -1Q26 -8 46 -9"/></g></g>
+        <g transform="translate(182.8,95) scale(-1,1) rotate(-14)"><g class="leaf" style="--d:4.37s"><path fill="#5C8C7A" d="M0 0C12 -18 38 -21 54 -9C39 8 15 10 0 0Z"/><path class="rib" d="M4 -1Q24 -7 41 -8"/></g></g>
+        <g transform="translate(182.8,76.5) rotate(-14)"><g class="leaf" style="--d:4.92s"><path fill="#9B7A4A" d="M0 0C12 -18 38 -21 54 -9C39 8 15 10 0 0Z"/><path class="rib" d="M4 -1Q24 -7 41 -8"/></g></g>
+        <g transform="translate(182.3,58) scale(-1,1) rotate(-20)"><g class="leaf" style="--d:5.47s"><path fill="#8B6F47" d="M0 0C11 -16 32 -18 46 -8C33 7 13 9 0 0Z"/><path class="rib" d="M4 -1Q20 -6 34 -7"/></g></g>
+        <g transform="translate(181,39.5) rotate(-24)"><g class="leaf" style="--d:6.02s"><path fill="#7A6B8C" d="M0 0C11 -16 32 -18 46 -8C33 7 13 9 0 0Z"/><path class="rib" d="M4 -1Q20 -6 34 -7"/></g></g>
+        <g transform="translate(180,28)"><g class="bloom" id="bloom"><circle r="20" fill="#D2B483" opacity=".22"/><g fill="#D2B483"><rect x="-9" y="-9" width="18" height="18" rx="3"/><rect x="-9" y="-9" width="18" height="18" rx="3" transform="rotate(45)"/></g><circle r="4.5" fill="#1A1814"/></g></g>
+      </svg>
+
+      <ul class="pills">
+        <li style="--c:#8B6F47;--d:1.07s">Prière</li><li style="--c:#8B6F47;--d:1.62s">Adhkar</li><li style="--c:#A67030;--d:2.17s">Hygiène</li><li style="--c:#6B8C6B;--d:2.72s">Sport</li><li style="--c:#5C7A8C;--d:3.27s">Santé</li><li style="--c:#A88C5C;--d:3.82s">Famille</li><li style="--c:#5C8C7A;--d:4.37s">Finance</li><li style="--c:#9B7A4A;--d:4.92s">Social</li><li style="--c:#8B6F47;--d:5.47s">Coran</li><li style="--c:#7A6B8C;--d:6.02s">Mental</li>
+      </ul>
+
+      <div class="streak">
+        <p>Exemple : une série de 7 jours</p>
+        <ol>
+          <li style="--d:6.7s">1</li><li style="--d:7.05s">2</li><li style="--d:7.4s">3</li><li style="--d:7.75s">4</li><li style="--d:8.1s">5</li><li style="--d:8.45s">6</li><li style="--d:8.8s">7</li>
+        </ol>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<section class="band cream" id="cultiver">
+  <div class="w reveal">
+    <h2>Choisis ce que tu veux cultiver.</h2>
+    <p class="say">Pars du catalogue ou crée ta propre habitude.</p>
+    <div class="tabs" role="group" aria-label="Catégories">
+      <button type="button" data-cat="religion" style="--c:#8B6F47" aria-pressed="true">Religion</button>
+      <button type="button" data-cat="sport" style="--c:#6B8C6B" aria-pressed="false">Sport</button>
+      <button type="button" data-cat="sante" style="--c:#5C7A8C" aria-pressed="false">Santé</button>
+      <button type="button" data-cat="hygiene" style="--c:#A67030" aria-pressed="false">Hygiène</button>
+      <button type="button" data-cat="mental" style="--c:#7A6B8C" aria-pressed="false">Mental</button>
+      <button type="button" data-cat="social" style="--c:#9B7A4A" aria-pressed="false">Social</button>
+      <button type="button" data-cat="famille" style="--c:#A88C5C" aria-pressed="false">Famille</button>
+      <button type="button" data-cat="finance" style="--c:#5C8C7A" aria-pressed="false">Finance</button>
+    </div>
+    <div class="panels" aria-live="polite">
+      <div data-panel="religion" style="--c:#8B6F47"><h3>Religion</h3><ul><li>Adhkar du matin et du soir</li><li>Lecture du Coran</li><li>Sourate Al-Mulk</li><li>Tasbih, 100 fois</li></ul></div>
+      <div data-panel="sport" style="--c:#6B8C6B"><h3>Sport</h3><ul><li>Marche</li><li>Musculation</li><li>Étirements</li><li>Course</li></ul></div>
+      <div data-panel="sante" style="--c:#5C7A8C"><h3>Santé</h3><ul><li>Hydratation</li><li>Sommeil avant 23 h</li><li>5 fruits et légumes</li><li>Petit-déjeuner</li></ul></div>
+      <div data-panel="hygiene" style="--c:#A67030"><h3>Hygiène</h3><ul><li>Miswak ou brossage</li><li>Ajoute les tiennes en quelques gestes</li></ul></div>
+      <div data-panel="mental" style="--c:#7A6B8C"><h3>Mental</h3><ul><li>Méditation, 10 minutes</li><li>Journal de gratitude</li><li>Sans écran avant de dormir</li><li>Matin sans téléphone</li></ul></div>
+      <div data-panel="social" style="--c:#9B7A4A"><h3>Social</h3><ul><li>Aider une personne</li><li>Sadaqa du jour</li></ul></div>
+      <div data-panel="famille" style="--c:#A88C5C"><h3>Famille</h3><ul><li>Par exemple : appeler tes parents</li><li>Une habitude à créer toi-même</li></ul></div>
+      <div data-panel="finance" style="--c:#5C8C7A"><h3>Finance</h3><ul><li>Par exemple : noter tes dépenses</li><li>Une habitude à créer toi-même</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band night" id="moment">
+  <div class="w reveal">
+    <h2>Choisis un moment, pas une heure.</h2>
+    <p class="say">« Après Fajr » reste juste toute l’année. Ton téléphone recalcule l’heure chaque jour, même sans réseau.</p>
+    <div class="cols">
+      <div class="build">
+        <fieldset><legend>Quand ?</legend><div class="chips" data-k="sens"><button type="button" aria-pressed="false">avant</button><button type="button" aria-pressed="true">après</button></div></fieldset>
+        <fieldset><legend>Quelle prière ?</legend><div class="chips" data-k="p"><button type="button" aria-pressed="true">Fajr</button><button type="button" aria-pressed="false">Dhuhr</button><button type="button" aria-pressed="false">Asr</button><button type="button" aria-pressed="false">Maghrib</button><button type="button" aria-pressed="false">Isha</button></div></fieldset>
+        <fieldset><legend>De combien ?</legend><div class="chips" data-k="min"><button type="button" aria-pressed="false">5 min</button><button type="button" aria-pressed="true">20 min</button><button type="button" aria-pressed="false">45 min</button></div></fieldset>
+      </div>
+      <p class="sentence" aria-live="polite">Mes squats, <b data-o="min">20 min</b> <b data-o="sens">après</b> <b data-o="p">Fajr</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" id="serie">
+  <div class="w reveal">
+    <h2>Coche. Ta série grandit.</h2>
+    <p class="say">Essaie avec cet exemple de journée.</p>
+    <div class="cols">
+      <div class="grow">
+        <svg viewBox="0 0 200 170" aria-hidden="true" id="sprout">
+          <ellipse cx="100" cy="160" rx="58" ry="6" fill="#B9A98F"/>
+          <g transform="translate(100,158)"><path class="s-stem" d="M0 0C-6 -40 6 -80 0 -128" fill="none" stroke="#7A6240" stroke-width="5" stroke-linecap="round"/></g>
+          <g transform="translate(99,126) scale(-1,1) rotate(-12)"><path class="s-leaf" data-n="1" fill="#8B6F47" d="M0 0C12 -18 40 -22 58 -9C42 9 15 10 0 0Z"/></g>
+          <g transform="translate(100,100) rotate(-12)"><path class="s-leaf" data-n="2" fill="#6B8C6B" d="M0 0C12 -18 40 -22 58 -9C42 9 15 10 0 0Z"/></g>
+          <g transform="translate(101,74) scale(-1,1) rotate(-20)"><path class="s-leaf" data-n="3" fill="#5C7A8C" d="M0 0C11 -16 35 -19 50 -8C36 8 13 9 0 0Z"/></g>
+          <g transform="translate(101,52) rotate(-24)"><path class="s-leaf" data-n="4" fill="#7A6B8C" d="M0 0C10 -14 30 -17 44 -7C32 7 12 8 0 0Z"/></g>
+        </svg>
+        <p class="count"><b id="done">1</b> sur 4 aujourd’hui</p>
+        <p class="hint" id="streak-msg" aria-live="polite">Coche les autres pour faire pousser la plante.</p>
+      </div>
+      <div>
+        <ul class="todo">
+          <li><label style="--c:#8B6F47;--on:#fff"><input type="checkbox" checked data-kind="prayer"><span><b>Prière de Fajr</b><small>Religion · à son heure</small></span></label></li>
+          <li><label style="--c:#6B8C6B;--on:#10120F"><input type="checkbox"><span><b>Squats</b><small>Sport · 20 min après Fajr</small></span></label></li>
+          <li><label style="--c:#5C7A8C;--on:#fff"><input type="checkbox"><span><b>Boire assez d’eau</b><small>Santé · dans la journée</small></span></label></li>
+          <li><label style="--c:#7A6B8C;--on:#fff"><input type="checkbox"><span><b>Sans écran avant de dormir</b><small>Mental · après Isha</small></span></label></li>
+        </ul>
+        <div class="pause">
+          <span><b id="pz">Pendant tes règles</b><small id="pz-state" aria-live="polite">Active la pause pour voir ce qui change.</small></span>
+          <button type="button" role="switch" aria-checked="false" aria-labelledby="pz" id="pz-sw"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band bronze" id="voix">
+  <div class="w reveal">
+    <div class="cols tight">
+      <div>
+        <h2>Une voix te le rappelle.</h2>
+        <p class="say">Sur Android, une voix enregistrée t’annonce tes adhkar et tes habitudes. Voix de femme ou d’homme.</p>
+        <button type="button" class="ghost" id="ring">Voir un rappel</button>
+      </div>
+      <div class="phone-mock">
+        <div class="notif" id="notif">
+          <span class="bell" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728"/></svg></span>
+          <span><b>Adhkar du matin</b><small>Exemple de rappel, après Fajr</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" id="coran">
+  <div class="w reveal">
+    <div class="cols tight">
+      <div>
+        <h2>Reprends ta lecture où tu l’as laissée.</h2>
+        <p class="say">Fixe ta portion du jour. Le lecteur s’ouvre dessus, et ta lecture compte dans ta série.</p>
+        <ul class="big"><li>Lecture du Coran</li><li>Sourate Al-Mulk</li><li>Sourate Al-Kahf, le vendredi</li></ul>
+      </div>
+      <div class="shot"><img src="../assets/catalogue.webp" width="900" height="1667" loading="lazy" alt="Catalogue d’habitudes de Murabbi, avec les sourates Al-Mulk et Al-Kahf."></div>
+    </div>
+  </div>
+</section>
+
+<section class="circle" id="cercle">
+  <figure class="photo"><img src="../../../../public/img/silhouette-desert.webp" loading="lazy" alt="Une personne seule sur une crête de dune, sous un ciel de crépuscule."></figure>
+  <div class="w reveal">
+    <div class="panel">
+      <h2>Avance avec tes proches.</h2>
+      <p class="say">Crée un cercle. Tu choisis ce qu’il voit, et il peut t’envoyer un mot.</p>
+      <div class="cols">
+        <div>
+          <div class="perm"><span id="p1">Montrer mes prières validées</span><button type="button" role="switch" aria-checked="false" aria-labelledby="p1"></button></div>
+          <div class="perm"><span id="p2">Montrer mes habitudes validées</span><button type="button" role="switch" aria-checked="true" aria-labelledby="p2"></button></div>
+        </div>
+        <div>
+          <p class="bubble">« Pas à pas, c’est déjà beaucoup. »</p>
+          <button type="button" class="ghost" id="cheer">Voir un autre mot</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" id="paliers">
+  <div class="w reveal">
+    <h2>Monte d’un palier à la fois.</h2>
+    <p class="say">Chaque jour tenu te rapproche du suivant.</p>
+    <ol class="ladder">
+      <li style="--i:0;--c:#A19D93;--on:#1A1814"><b>Mubtadi’</b><small>Tu commences.</small></li>
+      <li style="--i:1;--c:#8B6F47"><b>Murīd</b><small>Tu t’engages.</small></li>
+      <li style="--i:2;--c:#3A6B8C"><b>Sālik</b><small>Tu avances.</small></li>
+      <li style="--i:3;--c:#2D7A4F"><b>Ṣābir</b><small>Tu tiens bon.</small></li>
+      <li style="--i:4;--c:#1F1F1F"><b>Muḥsin</b><small>Tu soignes tes gestes.</small></li>
+      <li style="--i:5;--c:#65625A"><b>Murabbī</b><small>Tu guides les autres.</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band night" id="inviter">
+  <div class="w reveal">
+    <div class="cols tight">
+      <div>
+        <h2>Cultivez ensemble.</h2>
+        <p class="say">Envoie Murabbi à un proche. Le message est prêt, tu peux le changer.</p>
+      </div>
+      <div>
+        <p class="message" data-invite>Salam ! J’utilise Murabbi pour mes prières et mes habitudes. Regarde ici : https://murabbi.artist-dev.com</p>
+        <a class="wa" data-wa href="https://wa.me/?text=Salam%20%21%20J%E2%80%99utilise%20Murabbi%20pour%20mes%20pri%C3%A8res%20et%20mes%20habitudes.%20Regarde%20ici%20%3A%20https%3A//murabbi.artist-dev.com">Inviter sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end w reveal">
+  <h2>Ta première habitude peut commencer demain, à Fajr.</h2>
+  <div class="chooser">
+    <div class="seg" role="group" aria-label="Ton téléphone">
+      <button type="button" data-os="ios" aria-pressed="false">iPhone</button>
+      <button type="button" data-os="android" aria-pressed="false">Android</button>
+    </div>
+    <a class="cta" data-go href="https://murabbi.artist-dev.com/testeurs">Devenir testeur</a>
+    <p class="note">Murabbi n’est pas encore sur les stores.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="w">
+  <span>© Murabbi</span>
+  <a href="https://murabbi.artist-dev.com/confidentialite.html">Confidentialité</a>
+  <a href="https://murabbi.artist-dev.com/cgu.html">Conditions d’utilisation</a>
+  <a href="https://murabbi.artist-dev.com/suppression-compte.html">Supprimer mon compte</a>
+  <span>Photo : David Billings, Unsplash</span>
+</div></footer>
+
+<div class="dock" hidden><a class="cta" data-go data-short="1" href="https://murabbi.artist-dev.com/testeurs">Devenir testeur</a></div>
+
+<script src="finale.js"></script>
+</body>
+</html>
